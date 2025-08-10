@@ -1,0 +1,13 @@
+#!/bin/bash
+set -o errexit
+set -o nounset
+
+echo "Starting Celery Beat Scheduler..."
+# Remove existing schedule file
+rm -f /app/celerybeat-schedule
+
+exec celery -A app.core.celery_app beat \
+    --loglevel=info \
+    --scheduler=celery.beat:PersistentScheduler \
+    --schedule=/app/celerybeat-schedule \
+    --pidfile=/tmp/celerybeat.pid
